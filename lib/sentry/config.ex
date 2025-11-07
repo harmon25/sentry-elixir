@@ -434,6 +434,14 @@ defmodule Sentry.Config do
       exclude from source code context.
       """
     ],
+    source_code_exclude_paths: [
+      type: {:list, :string},
+      type_doc: "list of `t:Path.t/0`",
+      doc: """
+      A list of paths that will be compiled into regular expressions used to determine which files to
+      exclude from source code context. (OTP 28.1 +)
+      """
+    ],
     source_code_map_path: [
       type: :string,
       type_doc: "`t:Path.t/0`",

@@ -32,7 +32,8 @@ defmodule Sentry.SourcesTest do
               }} =
                Sources.load_files(
                  root_source_code_paths: paths,
-                 source_code_exclude_patterns: []
+                 source_code_exclude_patterns: [],
+                 source_code_exclude_paths: []
                )
     end
 
@@ -45,7 +46,8 @@ defmodule Sentry.SourcesTest do
       assert {:error, message} =
                Sources.load_files(
                  root_source_code_paths: paths,
-                 source_code_exclude_patterns: []
+                 source_code_exclude_patterns: [],
+                 source_code_exclude_paths: []
                )
 
       assert message == """

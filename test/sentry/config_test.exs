@@ -106,6 +106,20 @@ defmodule Sentry.ConfigTest do
       end
     end
 
+    test ":source_code_exclude_paths" do
+      assert Config.validate!([])[:source_code_exclude_paths] == nil
+
+      path = "/foo/"
+      config = [source_code_exclude_paths: [path]]
+      assert Config.validate!(config)[:source_code_exclude_paths] == [path]
+
+      message = ~r/invalid list in :source_code_exclude_paths option/
+
+      assert_raise ArgumentError, message, fn ->
+        Config.validate!(source_code_exclude_paths: [~r/foo/])
+      end
+    end
+
     # TODO: remove me on v11.0.0. :included_environments has been deprecated in v10.0.0.
     test ":included_environments" do
       output =

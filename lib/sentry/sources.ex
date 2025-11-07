@@ -107,11 +107,22 @@ defmodule Sentry.Sources do
     path_pattern = Keyword.fetch!(config, :source_code_path_pattern)
 
     exclude_patterns =
-      Keyword.get(
-        config,
-        :source_code_exclude_patterns,
-        [~r"/_build/", ~r"/deps/", ~r"/priv/", ~r"/test/"]
-      )
+      case System.otp_release() do
+        "28" ->
+          Keyword.get(
+            config,
+            :source_code_exclude_paths,
+            ["/_build/", "/deps/", "/priv/", "/test/"]
+          )
+          |> Enum.map(&Regex.compile!(&1))
+
+        _ ->
+          Keyword.get(
+            config,
+            :source_code_exclude_patterns,
+            [~r"/_build/", ~r"/deps/", ~r"/priv/", ~r"/test/"]
+          )
+      end
 
     config
     |> Keyword.fetch!(:root_source_code_paths)
